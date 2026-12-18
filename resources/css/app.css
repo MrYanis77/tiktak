@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+@source '../views';
+/* L'app mobile Expo a son propre Tailwind (Uniwind) : ne pas scanner ses fichiers. */
+@source not '../../react-native';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans:
+        'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/*
+ * Couleurs de la maquette Figma « Tik Tak » (back-office web, thème sombre uniquement).
+ * Mêmes noms de variables que HeroUI : `--x` = fond, `--x-foreground` = texte sur ce fond.
+ */
+@layer theme {
+    :root,
+    .dark,
+    [data-theme='dark'] {
+        color-scheme: dark;
+
+        --background: #0c0c11;
+        --foreground: #f8f8fc;
+
+        --surface: #191920;
+        --surface-foreground: #f8f8fc;
+        --surface-secondary: #22222d;
+        --surface-secondary-foreground: #f8f8fc;
+        --surface-tertiary: #2a2a36;
+        --surface-tertiary-foreground: #f8f8fc;
+
+        --overlay: #191920;
+        --overlay-foreground: #f8f8fc;
+        --muted: #b4b4c4;
+
+        --default: #22222d;
+        --default-foreground: #f8f8fc;
+
+        --accent: #7c5cff;
+        --accent-foreground: #f8f8fc;
+
+        --field-background: #191920;
+        --field-foreground: #f8f8fc;
+        --field-placeholder: #b4b4c4;
+
+        --success: #4ce3d0;
+        --success-foreground: #080510;
+        --warning: #f3bd72;
+        --warning-foreground: #080510;
+        --danger: #ff6b7d;
+        --danger-foreground: #080510;
+
+        --segment: #2c224a;
+        --segment-foreground: #c5b8ff;
+
+        --border: #353541;
+        --separator: #353541;
+        --focus: #7c5cff;
+        --link: #c5b8ff;
+
+        /* Couleurs propres à Tik Tak */
+        --accent-soft: #2c224a;
+        --accent-soft-foreground: #c5b8ff;
+        --danger-soft-flow: #3c2029;
+        --danger-soft-flow-foreground: #ff9caa;
+    }
+}
+
+@theme inline {
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-soft-foreground: var(--accent-soft-foreground);
+    --color-danger-soft-flow: var(--danger-soft-flow);
+    --color-danger-soft-flow-foreground: var(--danger-soft-flow-foreground);
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+}

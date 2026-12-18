@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+@import 'uniwind';
+@import 'heroui-native/styles';
+
+/*
+ * Police Inter (chargée dans src/app/_layout.tsx avec @expo-google-fonts/inter).
+ * HeroUI Native demande de définir les quatre graisses ensemble.
+ */
+@theme {
+  --font-normal: 'Inter_400Regular';
+  --font-medium: 'Inter_500Medium';
+  --font-semibold: 'Inter_600SemiBold';
+  --font-bold: 'Inter_700Bold';
+}
+
+/*
+ * Identité « épurée » de Tik Tak, en thème clair et sombre.
+ * Texte et boutons principaux en encre, un seul accent (bleu cobalt) utilisé avec parcimonie,
+ * surfaces en gris chauds très légers. Garder ces valeurs alignées avec `palettes` (tokens.ts).
+ * Convention HeroUI : `--x` = fond, `--x-foreground` = texte posé sur ce fond.
+ */
+@layer theme {
+  :root {
+    @variant light {
+      --background: #ffffff;
+      --foreground: #111111;
+
+      --surface: #f5f5f3;
+      --surface-foreground: #111111;
+      --surface-secondary: #ececea;
+      --surface-secondary-foreground: #111111;
+      --surface-tertiary: #e2e2df;
+      --surface-tertiary-foreground: #111111;
+
+      --overlay: #ffffff;
+      --overlay-foreground: #111111;
+      --backdrop: rgb(17 17 17 / 40%);
+
+      --muted: #737373;
+
+      --default: #f5f5f3;
+      --default-foreground: #111111;
+
+      --accent: #2453ff;
+      --accent-foreground: #ffffff;
+
+      --field-background: #f5f5f3;
+      --field-foreground: #111111;
+      --field-placeholder: #a3a3a3;
+      --field-border: #f5f5f3;
+      --field-border-width: 1px;
+      --field-radius: 14px;
+
+      --success: #12a150;
+      --success-foreground: #ffffff;
+      --warning: #d98a00;
+      --warning-foreground: #ffffff;
+      --danger: #e5484d;
+      --danger-foreground: #ffffff;
+
+      --segment: #ffffff;
+      --segment-foreground: #111111;
+
+      --border: #e8e8e5;
+      --separator: #ededea;
+      --focus: #2453ff;
+      --link: #2453ff;
+
+      /* Propres à Tik Tak */
+      --ink: #111111;
+      --ink-foreground: #ffffff;
+
+      /* Couleurs dérivées (HeroUI les calcule avec color-mix, illisible sur mobile). */
+      --surface-hover: #ececea;
+      --background-secondary: #f5f5f3;
+      --background-tertiary: #ececea;
+      --default-hover: #ececea;
+      --accent-hover: #1d47e6;
+      --success-hover: #0f8f47;
+      --warning-hover: #c27b00;
+      --danger-hover: #d63c41;
+      --field-hover: #ececea;
+      --field-border-hover: #d6d6d2;
+      --field-border-focus: #2453ff;
+      --default-soft: #f5f5f3;
+      --default-soft-hover: #ececea;
+      --accent-soft: #eef1ff;
+      --accent-soft-foreground: #2453ff;
+      --accent-soft-hover: #e2e8ff;
+      --danger-soft: #fdeeee;
+      --danger-soft-foreground: #e5484d;
+      --danger-soft-hover: #fbe1e1;
+      --warning-soft: #fdf4e3;
+      --warning-soft-foreground: #b57300;
+      --warning-soft-hover: #fbecd0;
+      --success-soft: #e8f6ee;
+      --success-soft-foreground: #0f8f47;
+      --success-soft-hover: #d9f0e3;
+      --separator-secondary: #e2e2df;
+      --separator-tertiary: #d6d6d2;
+      --border-secondary: #e2e2df;
+      --border-tertiary: #d6d6d2;
+    }
+
+    @variant dark {
+      --background: #0e0e10;
+      --foreground: #f4f4f5;
+
+      --surface: #18181b;
+      --surface-foreground: #f4f4f5;
+      --surface-secondary: #222226;
+      --surface-secondary-foreground: #f4f4f5;
+      --surface-tertiary: #2c2c31;
+      --surface-tertiary-foreground: #f4f4f5;
+
+      --overlay: #18181b;
+      --overlay-foreground: #f4f4f5;
+      --backdrop: rgb(0 0 0 / 60%);
+
+      --muted: #9a9aa3;
+
+      --default: #18181b;
+      --default-foreground: #f4f4f5;
+
+      --accent: #6d8bff;
+      --accent-foreground: #0e0e10;
+
+      --field-background: #18181b;
+      --field-foreground: #f4f4f5;
+      --field-placeholder: #6b6b73;
+      --field-border: #18181b;
+      --field-border-width: 1px;
+      --field-radius: 14px;
+
+      --success: #3fcf7f;
+      --success-foreground: #0e0e10;
+      --warning: #f0b23c;
+      --warning-foreground: #0e0e10;
+      --danger: #ff6b6f;
+      --danger-foreground: #0e0e10;
+
+      --segment: #2c2c31;
+      --segment-foreground: #f4f4f5;
+
+      --border: #26262b;
+      --separator: #222226;
+      --focus: #6d8bff;
+      --link: #6d8bff;
+
+      --ink: #f4f4f5;
+      --ink-foreground: #0e0e10;
+
+      --surface-hover: #222226;
+      --background-secondary: #18181b;
+      --background-tertiary: #222226;
+      --default-hover: #222226;
+      --accent-hover: #5a7bff;
+      --success-hover: #34b86f;
+      --warning-hover: #dba235;
+      --danger-hover: #f05a5e;
+      --field-hover: #222226;
+      --field-border-hover: #34343a;
+      --field-border-focus: #6d8bff;
+      --default-soft: #18181b;
+      --default-soft-hover: #222226;
+      --accent-soft: #1a2142;
+      --accent-soft-foreground: #6d8bff;
+      --accent-soft-hover: #222a52;
+      --danger-soft: #2e1517;
+      --danger-soft-foreground: #ff6b6f;
+      --danger-soft-hover: #3a1b1e;
+      --warning-soft: #2d2412;
+      --warning-soft-foreground: #f0b23c;
+      --warning-soft-hover: #382d17;
+      --success-soft: #11291c;
+      --success-soft-foreground: #3fcf7f;
+      --success-soft-hover: #163423;
+      --separator-secondary: #2c2c31;
+      --separator-tertiary: #34343a;
+      --border-secondary: #2c2c31;
+      --border-tertiary: #34343a;
+    }
+  }
+}
+
+/*
+ * Remplace toutes les couleurs que HeroUI calcule avec color-mix() par les valeurs fixes ci-dessus :
+ * sur mobile, color-mix n'est pas résolu et Reanimated plante (« Invalid color value: "invalid" »)
+ * dès qu'un bouton anime sa couleur d'appui. Liste : heroui-native/src/styles/theme.css.
+ * `static` comme dans HeroUI : HeroUI lit ces variables `--color-*` par leur nom (useCSSVariable),
+ * elles doivent être émises même si aucune classe ne les utilise.
+ */
+@theme inline static {
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+
+  --color-surface-hover: var(--surface-hover);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
+  --color-default-hover: var(--default-hover);
+  --color-accent-hover: var(--accent-hover);
+  --color-success-hover: var(--success-hover);
+  --color-warning-hover: var(--warning-hover);
+  --color-danger-hover: var(--danger-hover);
+  --color-field-hover: var(--field-hover);
+  --color-field-border-hover: var(--field-border-hover);
+  --color-field-border-focus: var(--field-border-focus);
+  --color-default-soft: var(--default-soft);
+  --color-default-soft-hover: var(--default-soft-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-accent-soft-hover: var(--accent-soft-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-foreground: var(--danger-soft-foreground);
+  --color-danger-soft-hover: var(--danger-soft-hover);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-warning-soft-hover: var(--warning-soft-hover);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-success-soft-hover: var(--success-soft-hover);
+  --color-separator-secondary: var(--separator-secondary);
+  --color-separator-tertiary: var(--separator-tertiary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-tertiary: var(--border-tertiary);
+}
